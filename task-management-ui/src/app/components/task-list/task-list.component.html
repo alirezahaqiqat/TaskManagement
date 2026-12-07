@@ -1,0 +1,59 @@
+
+<div class="container">
+
+  <h1>Task Management</h1>
+
+  <div class="form">
+
+    <input
+      type="text"
+      placeholder="Task title"
+      [(ngModel)]="newTask.title">
+
+    <input
+      type="text"
+      placeholder="Description"
+      [(ngModel)]="newTask.description">
+
+    <input
+      type="number"
+      placeholder="Duration (minutes)"
+      [(ngModel)]="newTask.duration">
+
+    <select [(ngModel)]="newTask.status">
+      <option value="Pending">Pending</option>
+      <option value="InProgress">In Progress</option>
+      <option value="Completed">Completed</option>
+    </select>
+
+    <button (click)="addTask()">Add Task</button>
+
+  </div>
+
+  <h2>Task List</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Duration</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let task of tasks">
+        <td>{{ task.title }}</td>
+        <td>{{ task.description }}</td>
+        <td>{{ task.duration }}</td>
+        <td>{{ task.status }}</td>
+        <td>
+          <button (click)="deleteTask(task.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
